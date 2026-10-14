@@ -9,7 +9,7 @@
 <br/>
 
 ```yaml
-name:        Sarvarbek Fazliddinov (Beck)
+name:        Sarvarbek Fazliddinov (Bek)
 location:    Bentonville, AR
 current:     Information Security Graduate Student @ Georgia Tech | Walmart
 completed:   B.S. Computer Science @ SNHU          [May 2026]
