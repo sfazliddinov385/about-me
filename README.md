@@ -56,6 +56,8 @@ A [scheduled job](.github/workflows/figures.yml) reads these results from GitHub
 
 ## Experience
 
+**Incoming Cybersecurity Intern, MISO Cyber Threat Action Center.** Summer 2027, Carmel, Indiana.
+
 **Software Engineer Intern, Walmart Global Tech.** I shipped production features on an enterprise application used by more than 200 people. My work cut page load time by 18%, raised adoption by 25%, and automated a manual report from 4 hours down to 30 minutes, worth roughly $120K a year.
 
 **IT Intern, Ignite Professional Studies.** Front-line technical support: fixing hardware and software issues, setting up end-user devices, and keeping day-to-day IT running.
