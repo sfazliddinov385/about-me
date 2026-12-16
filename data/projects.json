@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "aws-credential-misuse-detection-lab",
+    "label": "AWS credential misuse lab",
+    "workflow": "ci.yml",
+    "checks": "Unit tests, then re-runs the evaluation against the saved numbers"
+  },
+  {
+    "repo": "TokenGraph",
+    "label": "TokenGraph",
+    "workflow": "ci.yml",
+    "checks": "Unit tests, policy checks, and the Sentinel rules on fixture data"
+  },
+  {
+    "repo": "GridScope",
+    "label": "GridScope",
+    "workflow": "gridscope-ci.yml",
+    "checks": "Sensor coverage check, then replays the traffic recordings"
+  },
+  {
+    "repo": "DriftGuard",
+    "label": "DriftGuard",
+    "workflow": "replay-validation.yml",
+    "checks": "Sigma syntax, Splunk conversion, and replay on recorded logs"
+  }
+]

@@ -1,0 +1,60 @@
+name: Rebuild figures
+
+# Refreshes data/ from the project repos and redraws assets/.
+# Commits only when the source data changed, so a quiet day makes no commit.
+
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "data/**"
+      - ".github/workflows/figures.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-figures
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned packages
+        run: python -m pip install --disable-pip-version-check -r tools/requirements.txt
+
+      - name: Read results and test runs from the project repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/fetch.py
+
+      - name: Redraw figures
+        run: python tools/build.py
+
+      - name: Commit if anything changed
+        run: |
+          git add data assets
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw figures from current project data"
+          git push

@@ -1,0 +1,16 @@
+{
+  "source": "sfazliddinov385/automated-identity-attack-detection-response, docs/validation-2026-09-17.md",
+  "date": "17 September 2026",
+  "timezone": "CDT",
+  "axis": {"start": "08:11", "end": "08:29", "labels": ["08:14", "08:18", "08:22"]},
+  "early": [
+    {"time": "08:12:13", "text": "5 failed logons from one source"},
+    {"time": "08:12:19", "text": "Alert reaches Shuffle. Dry run, nothing changed."}
+  ],
+  "late": [
+    {"time": "08:25:05", "text": "Live request held for approval"},
+    {"time": "08:26:06", "text": "Approved by an admin on the domain controller"},
+    {"time": "08:28:01", "text": "5 accounts disabled, confirmed in Active Directory"}
+  ],
+  "inset": {"second": "08:28:01", "disabled_ms": [694, 728, 758, 785, 814], "ad_check_ms": 853}
+}

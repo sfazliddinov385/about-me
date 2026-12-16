@@ -1,0 +1,68 @@
+{
+  "source": {
+    "repo": "sfazliddinov385/aws-credential-misuse-detection-lab",
+    "path": "eval/results",
+    "commit": "1241933",
+    "changed": "2026-12-11"
+  },
+  "points": [
+    {
+      "gap_seconds": 0.1,
+      "attacks": 61,
+      "credwatch": 53,
+      "rate_limit": 60
+    },
+    {
+      "gap_seconds": 0.5,
+      "attacks": 60,
+      "credwatch": 47,
+      "rate_limit": 58
+    },
+    {
+      "gap_seconds": 2,
+      "attacks": 61,
+      "credwatch": 54,
+      "rate_limit": 59
+    },
+    {
+      "gap_seconds": 5,
+      "attacks": 59,
+      "credwatch": 52,
+      "rate_limit": 1
+    },
+    {
+      "gap_seconds": 15,
+      "attacks": 60,
+      "credwatch": 56,
+      "rate_limit": 0
+    },
+    {
+      "gap_seconds": 60,
+      "attacks": 59,
+      "credwatch": 51,
+      "rate_limit": 5
+    },
+    {
+      "gap_seconds": 180,
+      "attacks": 60,
+      "credwatch": 53,
+      "rate_limit": 7
+    },
+    {
+      "gap_seconds": 600,
+      "attacks": 60,
+      "credwatch": 53,
+      "rate_limit": 8
+    },
+    {
+      "gap_seconds": 3600,
+      "attacks": 60,
+      "credwatch": 52,
+      "rate_limit": 8
+    }
+  ],
+  "false_alarms_per_day": {
+    "credwatch": 0.7,
+    "rate_limit": 85.2
+  }
+}

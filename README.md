@@ -45,6 +45,15 @@ Built with Splunk, Shuffle, Active Directory, PowerShell, and Python.
 
 Earlier work: an [AI triage agent for Microsoft Sentinel](https://github.com/sfazliddinov385/ai-sentinel-triage-agent) and [network traffic investigations](https://github.com/sfazliddinov385/threat-investigations) in Wireshark.
 
+### Tests on main
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fig-tests-dark.svg">
+  <img src="assets/fig-tests-light.svg" width="100%" alt="Latest finished test run on the main branch of four projects: AWS credential misuse lab, TokenGraph, GridScope, and DriftGuard, each with its result and date.">
+</picture>
+
+A [scheduled job](.github/workflows/figures.yml) reads these results from GitHub Actions and redraws the table. The runs themselves are public: [AWS lab](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/workflows/ci.yml), [TokenGraph](https://github.com/sfazliddinov385/TokenGraph/actions/workflows/ci.yml), [GridScope](https://github.com/sfazliddinov385/GridScope/actions/workflows/gridscope-ci.yml), [DriftGuard](https://github.com/sfazliddinov385/DriftGuard/actions/workflows/replay-validation.yml).
+
 ## Experience
 
 **Software Engineer Intern, Walmart Global Tech.** I shipped production features on an enterprise application used by more than 200 people. My work cut page load time by 18%, raised adoption by 25%, and automated a manual report from 4 hours down to 30 minutes, worth roughly $120K a year.
@@ -66,6 +75,10 @@ Earlier work: an [AI triage agent for Microsoft Sentinel](https://github.com/sfa
 **Languages:** Python, KQL, SPL, SQL, PowerShell, Bash, JavaScript, C++
 
 **Platforms:** AWS, Azure, Entra ID, Active Directory, Windows Server, Linux, Kali, Docker
+
+## How this page is built
+
+The figures are drawn by [`tools/build.py`](tools/build.py) from the files in [`data/`](data). The same job refreshes the AWS lab numbers and the test table from the project repos each day, and commits only when something changed. The timeline and the Defender chart come from fixed records of those two lab runs.
 
 ## Contact
 

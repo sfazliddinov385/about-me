@@ -1,0 +1,13 @@
+{
+  "source": "sfazliddinov385/defender-detection-engineering-lab, README.md and detections/custom-detection-rules.md",
+  "stages": [
+    {"name": ["Brute", "force"], "technique": "T1110", "logged": true, "built_in_incident": false, "my_rule": false},
+    {"name": ["Encoded", "PowerShell"], "technique": "T1059.001", "logged": true, "built_in_incident": false, "my_rule": true},
+    {"name": ["Run key", "persistence"], "technique": "T1547.001", "logged": true, "built_in_incident": false, "my_rule": true},
+    {"name": ["Discovery", ""], "technique": "T1087", "logged": true, "built_in_incident": false, "my_rule": false},
+    {"name": ["RDP lateral", "movement"], "technique": "T1021.001", "logged": true, "built_in_incident": false, "my_rule": true},
+    {"name": ["Command", "and control"], "technique": "T1071", "logged": true, "built_in_incident": false, "my_rule": true}
+  ],
+  "merged_stages": [2, 3],
+  "incidents": {"before": 0, "after": 3}
+}
