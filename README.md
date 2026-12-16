@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Sarvarbek Fazliddinov. Security operations and detection engineering. M.S. Cybersecurity student at Georgia Tech. Timeline of one test run from my identity lab on 17 September 2026: 5 failed logons at 08:12:13, alert sent to Shuffle as a dry run at 08:12:19, live request held for approval at 08:25:05, approved at 08:26:06, 5 accounts disabled and confirmed in Active Directory at 08:28:01.">
+  <img src="assets/banner-light.svg" width="100%" alt="Sarvarbek Fazliddinov. Security operations and detection engineering. M.S. Cybersecurity student at Georgia Tech. Timeline of one test run from my identity lab on 17 September 2026: 5 failed logons at 08:12:13, alert sent to Shuffle as a dry run at 08:12:19, live request held for approval at 08:25:05, approved at 08:26:06, 5 accounts disabled and confirmed in Active Directory at 08:28:01. An inset magnifies the last 160 milliseconds: the five accounts were disabled within 120 ms, then the Active Directory check ran.">
 </picture>
 
 I work on the defensive side of security. I write detections, test them against attack activity, and run the response. I'm in the M.S. Cybersecurity program at Georgia Tech on the Information Security track, and I finished a B.S. in Computer Science at Southern New Hampshire University in 2026.
@@ -15,7 +15,7 @@ Finds an attacker using stolen AWS keys by looking at what the account does. Spe
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fig-aws-dark.svg">
-  <img src="assets/fig-aws-light.svg" width="100%" alt="Line chart: CredWatch catches 78 to 93 percent of planted attacks at every speed, from 0.1 seconds to 1 hour between attacker actions. A rate limit catches 97 to 98 percent at 2 seconds or faster and 0 to 13 percent at 5 seconds or slower. Bar chart: false alarms per day are 85.2 for the rate limit and 0.7 for CredWatch.">
+  <img src="assets/fig-aws-light.svg" width="100%" alt="Line chart with 95 percent interval bands: CredWatch catches 78 to 93 percent of planted attacks at every speed, from 0.1 seconds to 1 hour between attacker actions. A rate limit catches 97 to 98 percent at 2 seconds or faster and 0 to 13 percent at 5 seconds or slower. Bar chart: false alarms per day are 85.2 for the rate limit and 0.7 for CredWatch.">
 </picture>
 
 These numbers come from synthetic data: planted attacks on 10 cloud accounts that were never used for tuning, about 60 attacks per point. The rate limit is shown at its best setting. The repo lists what the rules still miss. Built with CloudTrail, Splunk SPL, SQL, OPA, and Python.
@@ -26,7 +26,7 @@ I ran a six-stage attack against two Windows 11 hosts in Microsoft Defender for 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fig-defender-dark.svg">
-  <img src="assets/fig-defender-light.svg" width="100%" alt="Six attack stages in order: brute force, encoded PowerShell, Run key persistence, discovery, RDP lateral movement, command and control. Defender logged all six and its built-in detections raised an incident for none. My KQL rules cover four: encoded PowerShell, Run key persistence, RDP lateral movement, and command and control. Incidents raised: 0 before my rules, 3 after.">
+  <img src="assets/fig-defender-light.svg" width="100%" alt="Six attack stages in order: brute force, encoded PowerShell, Run key persistence, discovery, RDP lateral movement, command and control. Defender logged all six and its built-in detections raised an incident for none. My KQL rules cover four: encoded PowerShell, Run key persistence, RDP lateral movement, and command and control. Defender merged the encoded PowerShell and Run key alerts into one multi-stage incident. Incidents raised: 0 before my rules, 3 after.">
 </picture>
 
 Built with Defender for Endpoint, KQL, Live Response, and the NIST 800-61 process.
