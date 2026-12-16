@@ -78,10 +78,6 @@ A [scheduled job](.github/workflows/figures.yml) reads these results from GitHub
 
 **Platforms:** AWS, Azure, Entra ID, Active Directory, Windows Server, Linux, Kali, Docker
 
-## How this page is built
-
-The figures are drawn by [`tools/build.py`](tools/build.py) from the files in [`data/`](data). The same job refreshes the AWS lab numbers and the test table from the project repos each day, and commits only when something changed. The timeline and the Defender chart come from fixed records of those two lab runs.
-
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/sarvarbekfazliddinov/) or [sfazliddinov385@gmail.com](mailto:sfazliddinov385@gmail.com). I'm based in Bentonville, Arkansas, and open to remote work and relocation.
