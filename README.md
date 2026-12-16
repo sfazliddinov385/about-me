@@ -1,111 +1,72 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Sarvarbek Fazliddinov. Security operations and detection engineering. M.S. Cybersecurity student at Georgia Tech. Timeline of one test run from my identity lab on 17 September 2026: 5 failed logons at 08:12:13, alert sent to Shuffle as a dry run at 08:12:19, live request held for approval at 08:25:05, approved at 08:26:06, 5 accounts disabled and confirmed in Active Directory at 08:28:01.">
+</picture>
 
-<a href="https://github.com/sfazliddinov385">
-  <img src="assets/banner.svg" width="100%" alt="Sarvarbek Fazliddinov. Blue team security operations: detection engineering, SIEM, incident response. M.S. Cybersecurity at Georgia Tech." />
-</a>
+I work on the defensive side of security. I write detections, test them against attack activity, and run the response. I'm in the M.S. Cybersecurity program at Georgia Tech on the Information Security track, and I finished a B.S. in Computer Science at Southern New Hampshire University in 2026.
 
-<br/><br/>
+The timeline above is a real test run from one of my labs, described under [Identity attack detection and response](#identity-attack-detection-and-response).
 
-[![about](https://img.shields.io/badge/-01_about-00b4d8?style=for-the-badge&labelColor=0a0e27)](#-01--about)
-[![projects](https://img.shields.io/badge/-02_projects-00b4d8?style=for-the-badge&labelColor=0a0e27)](#-02--projects)
-[![certs](https://img.shields.io/badge/-03_certs-00b4d8?style=for-the-badge&labelColor=0a0e27)](#-03--certifications)
-[![stack](https://img.shields.io/badge/-04_stack-00b4d8?style=for-the-badge&labelColor=0a0e27)](#-04--stack)
-[![contact](https://img.shields.io/badge/-05_contact-00b4d8?style=for-the-badge&labelColor=0a0e27)](#-05--contact)
+## Projects
 
-</div>
+### [AWS credential misuse lab](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab)
 
-```yaml
-name:        Sarvarbek Fazliddinov (Bek)
-location:    Bentonville, AR
-current:     Information Security Graduate Student @ Georgia Tech | Walmart
-completed:   B.S. Computer Science @ SNHU          [May 2026]
-graduate:    M.S. Cybersecurity @ Georgia Tech
-track:       Information Security
-focus:       detection engineering · SIEM · incident response · threat hunting
-```
+Finds an attacker using stolen AWS keys by looking at what the account does. Speed alone fails: a rate limit catches fast attacks and almost nothing slow, and it fires on normal automation all day.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fig-aws-dark.svg">
+  <img src="assets/fig-aws-light.svg" width="100%" alt="Line chart: CredWatch catches 78 to 93 percent of planted attacks at every speed, from 0.1 seconds to 1 hour between attacker actions. A rate limit catches 97 to 98 percent at 2 seconds or faster and 0 to 13 percent at 5 seconds or slower. Bar chart: false alarms per day are 85.2 for the rate limit and 0.7 for CredWatch.">
+</picture>
 
-## `▸ 01 ·` ABOUT
+These numbers come from synthetic data: planted attacks on 10 cloud accounts that were never used for tuning, about 60 attacks per point. The rate limit is shown at its best setting. The repo lists what the rules still miss. Built with CloudTrail, Splunk SPL, SQL, OPA, and Python.
 
-I'm a graduate student in the **M.S. Cybersecurity program at Georgia Tech**, studying on the **Information Security track**. I recently completed my **B.S. in Computer Science at Southern New Hampshire University**, where I concentrated in Data Analytics.
+### [Defender detection engineering lab](https://github.com/sfazliddinov385/defender-detection-engineering-lab)
 
-My focus is blue team security operations: detection engineering, SIEM tuning, incident response, and threat hunting. I build labs, write detection rules, test them against attack activity, and write down what worked and what did not.
+I ran a six-stage attack against two Windows 11 hosts in Microsoft Defender for Endpoint. Defender logged every stage and raised no incident. I wrote four KQL rules, which produced three incidents, then worked the response through isolation and cleanup.
 
-Previously, I interned as a **Software Engineer at Walmart Global Tech**, where I shipped production features on an enterprise application used by **200+ people**. My work cut page load time by **18%**, drove a **25% increase in adoption**, and automated a manual reporting process from **4 hours down to 30 minutes**, an **87% time reduction** worth roughly **$120K in annual savings**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/fig-defender-dark.svg">
+  <img src="assets/fig-defender-light.svg" width="100%" alt="Six attack stages in order: brute force, encoded PowerShell, Run key persistence, discovery, RDP lateral movement, command and control. Defender logged all six and its built-in detections raised an incident for none. My KQL rules cover four: encoded PowerShell, Run key persistence, RDP lateral movement, and command and control. Incidents raised: 0 before my rules, 3 after.">
+</picture>
 
-I also worked as an **IT Intern at Ignite Professional Studies**, providing front-line technical support: troubleshooting and resolving hardware and software issues, setting up and configuring end-user devices, and keeping day-to-day IT operations running.
+Built with Defender for Endpoint, KQL, Live Response, and the NIST 800-61 process.
 
----
+### [Identity attack detection and response](https://github.com/sfazliddinov385/automated-identity-attack-detection-response)
 
-## `▸ 02 ·` PROJECTS
+Splunk detects password spraying against Active Directory and sends the alert to Shuffle. A PowerShell responder disables the accounts only after an admin approves, then checks Active Directory to confirm the change. The timeline at the top of this page is this lab's test run, and the five disabled accounts match five audit events in Splunk.
 
-Each card opens the repo. Every number comes from that repo's own test results.
+Built with Splunk, Shuffle, Active Directory, PowerShell, and Python.
 
-<p align="center">
-  <a href="https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab"><img src="assets/card-credwatch.svg" width="49%" alt="AWS Credential Misuse Lab. Tells an attacker using stolen AWS keys apart from normal automation. 86% of planted attacks caught at 0.7 false alarms a day, on synthetic data. CloudTrail, Splunk SPL, SQL, OPA, Python." /></a>
-  <a href="https://github.com/sfazliddinov385/defender-detection-engineering-lab"><img src="assets/card-defender.svg" width="49%" alt="Defender Detection Engineering Lab. Six-stage attack against Defender for Endpoint. 0 incidents by default, 3 after four custom KQL rules, one of them multi-stage. MDE, KQL, Live Response, NIST 800-61." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/sfazliddinov385/automated-identity-attack-detection-response"><img src="assets/card-identity.svg" width="49%" alt="Identity Attack Detection and Response. Detects password spraying in Splunk, sends it to Shuffle, and disables accounts only after approval. 5 of 5 accounts verified disabled and matched to 4725 audit events. Splunk, Shuffle SOAR, Active Directory, PowerShell." /></a>
-  <a href="https://github.com/sfazliddinov385/TokenGraph"><img src="assets/card-tokengraph.svg" width="49%" alt="TokenGraph. Investigates a possible Microsoft 365 account takeover. 4 Sentinel rules, plus a live Entra credential removal test. Sentinel, KQL, Entra ID, Python." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/sfazliddinov385/GridScope"><img src="assets/card-gridscope.svg" width="49%" alt="GridScope. Checks which power-grid network connections a sensor can see and flags unusual DNP3 and Modbus commands. 4 of 4 abnormal recordings alerted, 0 alerts on normal traffic. DNP3, Modbus, TShark, NERC CIP-015." /></a>
-  <a href="https://github.com/sfazliddinov385/DriftGuard"><img src="assets/card-driftguard.svg" width="49%" alt="DriftGuard. Replays Sigma rules against recorded Windows logs to catch rules that pass a syntax check but miss the event. 10 of 10 expected records found, 0 of 91 normal process starts flagged. Sigma, Splunk, GitHub Actions, pytest." /></a>
-</p>
+### More projects
 
-| Project | Area | What it shows |
+- [TokenGraph](https://github.com/sfazliddinov385/TokenGraph) investigates Microsoft 365 account takeover with four Sentinel rules. I tested credential removal in a live Entra tenant.
+- [GridScope](https://github.com/sfazliddinov385/GridScope) checks sensor coverage on a power-grid network and flags unusual DNP3 and Modbus commands. It alerted on 4 of 4 abnormal recordings and 0 of 3 normal ones.
+- [DriftGuard](https://github.com/sfazliddinov385/DriftGuard) replays Sigma rules against recorded Windows logs, so a broken rule fails before it ships. It found 10 of 10 expected records and flagged 0 of 91 normal process starts.
+
+Earlier work: an [AI triage agent for Microsoft Sentinel](https://github.com/sfazliddinov385/ai-sentinel-triage-agent) and [network traffic investigations](https://github.com/sfazliddinov385/threat-investigations) in Wireshark.
+
+## Experience
+
+**Software Engineer Intern, Walmart Global Tech.** I shipped production features on an enterprise application used by more than 200 people. My work cut page load time by 18%, raised adoption by 25%, and automated a manual report from 4 hours down to 30 minutes, worth roughly $120K a year.
+
+**IT Intern, Ignite Professional Studies.** Front-line technical support: fixing hardware and software issues, setting up end-user devices, and keeping day-to-day IT running.
+
+## Certifications
+
+| Earned | In progress | Planned |
 |---|---|---|
-| [AWS Credential Misuse Lab](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab) | Cloud detection | Behavior-based detection measured against a rate-limit baseline, with a Splunk and SQL version of every rule |
-| [Defender Detection Engineering Lab](https://github.com/sfazliddinov385/defender-detection-engineering-lab) | Endpoint | Custom KQL detections, incident correlation, and a full NIST 800-61 response |
-| [Identity Attack Detection and Response](https://github.com/sfazliddinov385/automated-identity-attack-detection-response) | Identity and SOAR | Password spray detection with an approval step before any account is disabled |
-| [TokenGraph](https://github.com/sfazliddinov385/TokenGraph) | Microsoft 365 | Account takeover investigation across sign-ins, mailbox changes, and credentials |
-| [GridScope](https://github.com/sfazliddinov385/GridScope) | OT and power grid | Sensor coverage and industrial protocol monitoring mapped to NERC CIP-015 |
-| [DriftGuard](https://github.com/sfazliddinov385/DriftGuard) | Detection as code | Sigma rule testing by log replay, with CI that blocks a broken rule |
+| CompTIA Security+ | CompTIA CySA+ | Microsoft SC-200 |
+| CompTIA A+ | | BTL1 |
+| AWS Cloud Practitioner | | Splunk Core Certified User |
 
-More work: [AI Sentinel Triage Agent](https://github.com/sfazliddinov385/ai-sentinel-triage-agent) · [Network Traffic Investigations](https://github.com/sfazliddinov385/threat-investigations)
+## Tools
 
----
+**Security operations:** Splunk, Microsoft Sentinel, Defender for Endpoint, Shuffle, Sigma, Wireshark, Nmap, MITRE ATT&CK
 
-## `▸ 03 ·` CERTIFICATIONS
+**Languages:** Python, KQL, SPL, SQL, PowerShell, Bash, JavaScript, C++
 
-<div align="center">
+**Platforms:** AWS, Azure, Entra ID, Active Directory, Windows Server, Linux, Kali, Docker
 
-| &nbsp;&nbsp;EARNED&nbsp;&nbsp; | &nbsp;&nbsp;IN PROGRESS&nbsp;&nbsp; | &nbsp;&nbsp;QUEUED&nbsp;&nbsp; |
-|:---:|:---:|:---:|
-| ✅ CompTIA A+ | 🟡 CompTIA CySA+ | ⬜ BTL1 |
-| ✅ CompTIA Security+ | | ⬜ Splunk Core Certified User |
-| ✅ AWS Cloud Practitioner | | ⬜ Microsoft SC-200 |
+## Contact
 
-</div>
-
----
-
-## `▸ 04 ·` STACK
-
-<p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Security operations: Splunk, Microsoft Sentinel, Defender for Endpoint, Shuffle SOAR, Sigma, Wireshark, Nmap, MITRE ATT&CK. Languages: Python, KQL, SPL, SQL, PowerShell, Bash, JavaScript, C++. Platforms: AWS, Azure, Entra ID, Active Directory, Windows Server, Linux, Kali, Docker." />
-</p>
-
----
-
-## `▸ 05 ·` CONTACT
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/sarvarbekfazliddinov/">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="mailto:sfazliddinov385@gmail.com">
-  <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
-<a href="https://github.com/sfazliddinov385">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</a>
-
-<br/><br/>
-
-Based in **Bentonville, Arkansas**. Open to remote + relocation.
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/sarvarbekfazliddinov/) or [sfazliddinov385@gmail.com](mailto:sfazliddinov385@gmail.com). I'm based in Bentonville, Arkansas, and open to remote work and relocation.
