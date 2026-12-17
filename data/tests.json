@@ -8,12 +8,12 @@
     "url": "https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/runs/49650973016"
   },
   {
-    "repo": "TokenGraph",
+    "repo": "Microsoft-365-account-takeover-lab",
     "workflow": "ci.yml",
     "result": "success",
     "date": "2026-12-04",
     "commit": "958b94f",
-    "url": "https://github.com/sfazliddinov385/TokenGraph/actions/runs/47428659063"
+    "url": "https://github.com/sfazliddinov385/Microsoft-365-account-takeover-lab/actions/runs/47428659063"
   },
   {
     "repo": "GridScope",
