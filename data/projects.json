@@ -7,7 +7,7 @@
   },
   {
     "repo": "TokenGraph",
-    "label": "TokenGraph",
+    "label": "M365 account takeover lab",
     "workflow": "ci.yml",
     "checks": "Unit tests, policy checks, and the Sentinel rules on fixture data"
   },

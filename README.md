@@ -39,7 +39,7 @@ Built with Splunk, Shuffle, Active Directory, PowerShell, and Python.
 
 ### More projects
 
-- [TokenGraph](https://github.com/sfazliddinov385/TokenGraph) investigates Microsoft 365 account takeover with four Sentinel rules. I tested credential removal in a live Entra tenant.
+- [Microsoft 365 account takeover lab](https://github.com/sfazliddinov385/TokenGraph) (TokenGraph) investigates a possible account takeover with four Sentinel rules. I tested credential removal in a live Entra tenant.
 - [GridScope](https://github.com/sfazliddinov385/GridScope) checks sensor coverage on a power-grid network and flags unusual DNP3 and Modbus commands. It alerted on 4 of 4 abnormal recordings and 0 of 3 normal ones.
 - [DriftGuard](https://github.com/sfazliddinov385/DriftGuard) replays Sigma rules against recorded Windows logs, so a broken rule fails before it ships. It found 10 of 10 expected records and flagged 0 of 91 normal process starts.
 
@@ -49,10 +49,10 @@ Earlier work: an [AI triage agent for Microsoft Sentinel](https://github.com/sfa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fig-tests-dark.svg">
-  <img src="assets/fig-tests-light.svg" width="100%" alt="Latest finished test run on the main branch of four projects: AWS credential misuse lab, TokenGraph, GridScope, and DriftGuard, each with its result and date.">
+  <img src="assets/fig-tests-light.svg" width="100%" alt="Latest finished test run on the main branch of four projects: AWS credential misuse lab, Microsoft 365 account takeover lab, GridScope, and DriftGuard, each with its result and date.">
 </picture>
 
-A [scheduled job](.github/workflows/figures.yml) reads these results from GitHub Actions and redraws the table. The runs themselves are public: [AWS lab](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/workflows/ci.yml), [TokenGraph](https://github.com/sfazliddinov385/TokenGraph/actions/workflows/ci.yml), [GridScope](https://github.com/sfazliddinov385/GridScope/actions/workflows/gridscope-ci.yml), [DriftGuard](https://github.com/sfazliddinov385/DriftGuard/actions/workflows/replay-validation.yml).
+A [scheduled job](.github/workflows/figures.yml) reads these results from GitHub Actions and redraws the table. The runs themselves are public: [AWS lab](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/workflows/ci.yml), [Microsoft 365 lab](https://github.com/sfazliddinov385/TokenGraph/actions/workflows/ci.yml), [GridScope](https://github.com/sfazliddinov385/GridScope/actions/workflows/gridscope-ci.yml), [DriftGuard](https://github.com/sfazliddinov385/DriftGuard/actions/workflows/replay-validation.yml).
 
 ## Experience
 
