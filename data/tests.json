@@ -16,12 +16,12 @@
     "url": "https://github.com/sfazliddinov385/Microsoft-365-account-takeover-lab/actions/runs/49947230410"
   },
   {
-    "repo": "GridScope",
+    "repo": "Power-grid-network-monitoring-lab",
     "workflow": "gridscope-ci.yml",
     "result": "success",
     "date": "2026-11-28",
     "commit": "5d6c1f9",
-    "url": "https://github.com/sfazliddinov385/GridScope/actions/runs/46114895338"
+    "url": "https://github.com/sfazliddinov385/Power-grid-network-monitoring-lab/actions/runs/46114895338"
   },
   {
     "repo": "DriftGuard",
