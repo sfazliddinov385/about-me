@@ -13,7 +13,7 @@
   },
   {
     "repo": "GridScope",
-    "label": "GridScope",
+    "label": "Power grid monitoring lab",
     "workflow": "gridscope-ci.yml",
     "checks": "Sensor coverage check, then replays the traffic recordings"
   },
