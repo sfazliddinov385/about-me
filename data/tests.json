@@ -5,7 +5,24 @@
     "result": "success",
     "date": "2026-12-17",
     "commit": "736a6c7",
-    "url": "https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/runs/50159419484"
+    "url": "https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab/actions/runs/50159419484",
+    "history": [
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "failure",
+      "failure"
+    ]
   },
   {
     "repo": "Microsoft-365-account-takeover-lab",
@@ -13,7 +30,29 @@
     "result": "success",
     "date": "2026-12-16",
     "commit": "c700f9a",
-    "url": "https://github.com/sfazliddinov385/Microsoft-365-account-takeover-lab/actions/runs/49947230410"
+    "url": "https://github.com/sfazliddinov385/Microsoft-365-account-takeover-lab/actions/runs/49947230410",
+    "history": [
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success"
+    ]
   },
   {
     "repo": "Power-grid-network-monitoring-lab",
@@ -21,7 +60,23 @@
     "result": "success",
     "date": "2026-12-16",
     "commit": "689480c",
-    "url": "https://github.com/sfazliddinov385/Power-grid-network-monitoring-lab/actions/runs/49949351116"
+    "url": "https://github.com/sfazliddinov385/Power-grid-network-monitoring-lab/actions/runs/49949351116",
+    "history": [
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "failure",
+      "success"
+    ]
   },
   {
     "repo": "DriftGuard",
@@ -29,6 +84,28 @@
     "result": "success",
     "date": "2026-11-27",
     "commit": "c9bdabd",
-    "url": "https://github.com/sfazliddinov385/DriftGuard/actions/runs/46046369862"
+    "url": "https://github.com/sfazliddinov385/DriftGuard/actions/runs/46046369862",
+    "history": [
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success"
+    ]
   }
 ]
