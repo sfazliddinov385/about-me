@@ -7,12 +7,14 @@ I write detection rules, test them against attack activity and build tools to he
 [Open my Windows 7 desktop](https://sfazliddinov385.github.io/) · [Investigate a simulated alert](https://sfazliddinov385.github.io/#investigate) · [Read my résumé](https://sfazliddinov385.github.io/#resume)
 
 <a id="projects"></a>
+<picture>
 <img src="assets/desktop/explorer.svg" width="100%" alt="Projects">
+</picture>
 
 Open a folder to see the lab results and source code.
 
 <details>
-<summary><img src="assets/desktop/folder-aws.svg" width="36" align="middle" alt=""> AWS credential misuse</summary>
+<summary><picture><img src="assets/desktop/folder-aws.svg" width="36" align="middle" alt=""></picture> AWS credential misuse</summary>
 
 A rate limit caught fast attacks but missed nearly all the slow ones. I tested whether changes in an AWS identity’s behavior could catch both. On synthetic data, CredWatch raised 0.7 false alarms per day compared with 85.2 for the rate limit.
 
@@ -30,7 +32,7 @@ CloudTrail, Splunk SPL, SQL, OPA and Python.
 </details>
 
 <details>
-<summary><img src="assets/desktop/folder-defender.svg" width="36" align="middle" alt=""> Microsoft Defender detection engineering</summary>
+<summary><picture><img src="assets/desktop/folder-defender.svg" width="36" align="middle" alt=""></picture> Microsoft Defender detection engineering</summary>
 
 I ran a six-stage attack against two Windows 11 hosts. Defender logged every stage without opening an incident. My four KQL rules produced three incidents. I then worked through isolation and cleanup.
 
@@ -46,7 +48,7 @@ Microsoft Defender for Endpoint, KQL, Live Response and NIST 800-61.
 </details>
 
 <details>
-<summary><img src="assets/desktop/folder-identity.svg" width="36" align="middle" alt=""> Active Directory attack detection and response</summary>
+<summary><picture><img src="assets/desktop/folder-identity.svg" width="36" align="middle" alt=""></picture> Active Directory attack detection and response</summary>
 
 Splunk detects password spraying and sends an alert to Shuffle. A PowerShell responder waits for an administrator’s approval, disables the test accounts, then checks Active Directory. I matched all five disabled accounts to Event ID 4725 in Splunk.
 
@@ -57,7 +59,7 @@ Splunk, Shuffle, Active Directory, PowerShell and Python.
 </details>
 
 <details>
-<summary><img src="assets/desktop/folder-m365.svg" width="36" align="middle" alt=""> Microsoft 365 account takeover</summary>
+<summary><picture><img src="assets/desktop/folder-m365.svg" width="36" align="middle" alt=""></picture> Microsoft 365 account takeover</summary>
 
 I wrote four Microsoft Sentinel rules to connect sign-ins with mailbox changes, new credentials and activity after sign-out. I also tested credential removal in a live Entra tenant.
 
@@ -66,7 +68,7 @@ I wrote four Microsoft Sentinel rules to connect sign-ins with mailbox changes, 
 </details>
 
 <details>
-<summary><img src="assets/desktop/folder-grid.svg" width="36" align="middle" alt=""> Power grid network monitoring</summary>
+<summary><picture><img src="assets/desktop/folder-grid.svg" width="36" align="middle" alt=""></picture> Power grid network monitoring</summary>
 
 I checked sensor coverage and flagged unusual DNP3 and Modbus commands. The rules alerted on all four abnormal recordings and none of the three normal recordings.
 
@@ -75,7 +77,7 @@ I checked sensor coverage and flagged unusual DNP3 and Modbus commands. The rule
 </details>
 
 <details>
-<summary><img src="assets/desktop/folder-drift.svg" width="36" align="middle" alt=""> DriftGuard</summary>
+<summary><picture><img src="assets/desktop/folder-drift.svg" width="36" align="middle" alt=""></picture> DriftGuard</summary>
 
 I replayed Sigma rules against recorded Windows logs to catch broken detections before deployment. The rules found all 10 expected records and flagged none of the 91 normal process starts.
 
@@ -105,7 +107,9 @@ Only **120 milliseconds** separated the first and last account disable events. [
 
 ## Tests on main
 
+<picture>
 <img src="assets/desktop/tests.svg" width="100%" alt="Latest GitHub Actions results and dates for the AWS, Microsoft 365, power grid and DriftGuard labs. Links to all four run histories follow.">
+</picture>
 
 A [daily job](.github/workflows/figures.yml) checks the latest 20 completed runs for each project. Tall green bars show passes, short red bars show failures, and amber bars show other outcomes.
 
