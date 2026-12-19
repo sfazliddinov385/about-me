@@ -68,8 +68,6 @@ def save(name, w, h, title, desc, body, defs="", css="", width=None):
            f'font-family="{UI}" role="img" aria-labelledby="title desc">\n'
            f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>\n'
            f'<defs>{defs}</defs>\n{motion}\n{body}\n</svg>\n')
-    if name.startswith("ui-"):
-        svg = svg.replace("<svg ", '<svg preserveAspectRatio="none" ', 1)
     OUT.mkdir(exist_ok=True, parents=True)
     (OUT / (name + ".svg")).write_text(svg, encoding="utf-8")
 
@@ -117,8 +115,25 @@ def clock(src):
     return '<g transform="translate(823 16) scale(.99)"><circle cx="62" cy="64" r="55" opacity=".38" filter="url(#shadow)"/>'+dial+'</g>'
 
 
-def console_window():
-    s = '<g transform="translate(73 130)">'
+def desktop(src,wall):
+    jpeg = base64.b64encode(wall).decode()
+    defs = GLASS + f'<image id="wall" width="1920" height="1200" xlink:href="data:image/jpeg;base64,{jpeg}"/>\n'
+    defs += gradient('task',[(0,'#d3eeff/.6'),(8,'#81c5ea/.5'),(46,'#3477ac/.53'),(49,'#215e91/.64'),(100,'#06416b/.8')])
+    defs += '<filter id="label"><feGaussianBlur stdDeviation="1.4"/></filter>'
+    # Extend only the left sky behind the console, keeping the flag proportional.
+    defs += '<clipPath id="west"><rect width="478" height="450"/></clipPath><clipPath id="east"><rect x="477" width="483" height="450"/></clipPath>'
+    s = '<g clip-path="url(#west)"><use xlink:href="#wall" transform="translate(0 -40) scale(1.1925 .45)"/></g>'
+    s += '<g clip-path="url(#east)"><use xlink:href="#wall" transform="translate(297 -40) scale(.45)"/></g>'
+    for i,(name,label) in enumerate([('resume','Resume'),('folder','Projects'),('git','GitHub'),('card','LinkedIn'),('bin','Recycle Bin')]):
+        y=12+i*80
+        s += icon(name,19,y,48)
+        if name in ['git','card']:
+            s += f'<g transform="translate(18 {y+33})">'+rect(0,0,15,15,'white','#768a9d',1)
+            s += path('M2 13Q2 5 8 4V2H13V8H11V6Q6 6 3 13Z','#164373',.65,'#3084da')+'</g>'
+        s += text(43,y+63,label,13,'#001630','text-anchor="middle" filter="url(#label)" stroke="#082f4d" stroke-width="2.6"')
+        s += text(43,y+63,label,13,'white','text-anchor="middle"')+'\n'
+    s += clock(src)
+    s += '<g transform="translate(104 55)">'
     s += frame(484,291,'Command Prompt', icon('cmd',10,7,20),True)
     s += rect(8.5,34.5,467,248,'black','#e9f8ff')+rect(9.5,35.5,465,246,'black','#38485a')
     s += f'<g font-family="{MONO}">'
@@ -136,115 +151,19 @@ def console_window():
     s += console(192,'Incoming Cybersecurity Intern at MISO')+console(218,'Summer 2027')
     s += console(261,prompt)+rect(228,263,10,3,'#eee',attrs='class="blink"')+'</g></g></g>\n'
     css += '.result{animation:type .01s 1.32s step-end backwards}@keyframes blink{50%{opacity:0}}.blink{animation:blink .82s step-end 1.35s 4}'
-    return s, css
-
-def sky():
-    # Continue the blue sky across the separate shortcut links. Only the tile
-    # containing the flag needs the large, original wallpaper.
-    west = ['#0341a4','#024cb7','#0261cb','#0278dc','#0393ea','#04a4f2','#06acf6','#04a5f6','#059bf9']
-    east = ['#0b5cb8','#147acf','#249fe2','#51c6f1','#65d6f6','#72defa','#58d6fe','#40cafb','#31c3fc']
-    stops = [0,13.33,26.67,40,53.33,66.67,80,93.33,100]
-    defs = gradient('west',list(zip(stops,west))) + gradient('east',list(zip(stops,east)))
-    defs += gradient('fade',[(0,'white/0'),(63,'white'),(100,'white')],'x2="1" y2="0"')
-    defs += '<mask id="blend">'+rect(0,0,1000,450,'url(#fade)')+'</mask>'
-    defs += '<radialGradient id="sun"><stop stop-color="#dafdff" stop-opacity=".74"/><stop offset="1" stop-color="#9deeff" stop-opacity="0"/></radialGradient>'
-    body = rect(0,0,1000,450,'url(#west)')+rect(0,0,1000,450,'url(#east)',attrs='mask="url(#blend)"')
-    body += '<ellipse cx="368" cy="370" rx="255" ry="209" fill="url(#sun)"/>'
-    body += path('M88 460Q375 331 644 373','white',1.4,attrs='opacity=".42"')
-    body += path('M192 450Q404 416 631 312','white',3,attrs='opacity=".28"')
-    return defs,body
-
-
-def desktop(src,wall):
-    defs,blue = sky()
-    shadow = '<filter id="label" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>'
-    for i,(key,label) in enumerate([('resume','Resume'),('folder','Projects'),('git','GitHub'),('card','LinkedIn'),('bin','Recycle Bin')]):
-        s = f'<g transform="translate({-120*i} 0)">{blue}</g>'+icon(key,29,13,62)
-        if key in ['git','card']:
-            s += '<g transform="translate(29 57)">'+rect(0,0,16,16,'white','#768a9d',1)
-            s += path('M2 14Q2 5 8 4V2H14V9H11V6Q6 6 3 14Z','#164373',.65,'#3084da')+'</g>'
-        s += text(60,96,label,17,'#001630','text-anchor="middle" filter="url(#label)" stroke="#082f4d" stroke-width="3"')
-        s += text(60,96,label,17,'white','text-anchor="middle"')
-        save('ui-'+key,120,110,label,'Desktop shortcut',s,defs+shadow+GLASS)
-    cmd,css = console_window()
-    save('ui-console',630,340,'Command Prompt','Sarvarbek Fazliddinov, Georgia Tech, incoming cybersecurity intern at MISO in summer 2027.',
-         '<g transform="translate(0 -110)">'+blue+cmd+'</g>',defs+GLASS,css)
-    jpeg = base64.b64encode(wall).decode()
-    image = f'<image width="1920" height="1200" transform="translate(-290 -40) scale(.45)" xlink:href="data:image/jpeg;base64,{jpeg}"/>'
-    css = '@keyframes tick{from{transform:rotate(6deg)}to{transform:rotate(36deg)}}#sh{transform-origin:60px 60px;animation:tick 5s steps(5) forwards}'
-    save('ui-clock',400,110,'Event Viewer','The final event in my Active Directory test.',
-         '<g transform="translate(-600 0)">'+blue+'</g><g transform="translate(-405 -10) scale(.84)">'+clock(src)+'</g>',defs+GLASS,css)
-    fade = gradient('top',[(0,'white/0'),(11,'white'),(100,'white')])
-    fade += gradient('left',[(0,'white/0'),(9,'white'),(100,'white')],'x2="1" y2="0"')
-    fade += '<mask id="topEdge">'+rect(0,0,370,340,'url(#top)')+'</mask>'
-    fade += '<mask id="leftEdge">'+rect(0,0,370,340,'url(#left)')+'</mask>'
-    sky_join = '<g transform="translate(-630 -110)">'+blue+'</g>'
-    save('ui-wall',370,340,'Interactive desktop','Open the Windows 7 portfolio.',
-         sky_join+'<g mask="url(#topEdge)"><g mask="url(#leftEdge)"><g transform="translate(0 -80)">'+image+'</g></g></g>',defs+fade)
-    pinned()
-    start_menu()
-
-
-def pinned():
-    defs=GLASS+gradient('blue',[(0,'#0e334e'),(2,'#b5eaff'),(5,'#75b8e7'),(44,'#438ed0'),
-                              (49,'#2878b6'),(68,'#2169a9'),(98,'#164881'),(100,'#082b52')])
-    defs+='<radialGradient id="aura"><stop stop-color="#aceafa" stop-opacity=".95"/><stop offset="1" stop-color="#aeecff" stop-opacity="0"/></radialGradient>'
-    for key,label,w in [('orb','Start',120),('web','Full portfolio',90),('explorer','Projects',90),
-                        ('games','Games',90),('cmd','Command Prompt',90),('tasks','Task Manager',90),
-                        ('log','Event Viewer',90),('mail','Contact',90),('tray','Timeline',250)]:
-        s = rect(0,0,w,68,'url(#blue)')
-        if key=='orb':
-            s+='<ellipse cx="60" cy="56" rx="68" ry="58" fill="url(#aura)"/>'
-            s+=icon('orb',4,2,64)+text(68,41,'Start',18,'white','font-weight="bold"')
-        elif key=='tray':
-            s+=path('M19 36l7-7 7 7Z','#214057',.6,'white')+icon('action',43,20,27)
-            s+=path('M80 43v-5m5 5v-9m5 9V30m5 13V26m5 17V22','white',3)+icon('speaker',110,20,26)
-            s+=text(181,31,'8:28 AM',18,'white','text-anchor="middle"')
-            s+=text(181,54,'9/17/2026',17,'white','text-anchor="middle"')
-            s+=rect(231,2,18,65,'url(#gl)','#153e69',attrs='fill-opacity=".55"')
-        else:
-            if key=='cmd':
-                s+=rect(1,2,w-2,65,'url(#ctl)','#193f5f',4,'fill-opacity=".61"')
-                s+=rect(2,3,w-4,63,'url(#glint)','#c8edff',3)
-            s+=icon(key,21,10,48)
-        save('ui-pin-'+key,w,68,label,'Taskbar shortcut',s,defs)
-
-
-def start_menu():
-    # Each row has two separate, keyboard-accessible links. They share a
-    # continuous frame at every width, even when rendered as GitHub images.
-    defs=GLASS+gradient('panel',[(0,'#315578'),(30,'#21415f'),(93,'#102b44'),(100,'#1b3a57')],'x2="1" y2="0"')
-    defs+=gradient('base',[(0,'#345e86'),(100,'#16314b')])
-    left=[('explorer','Projects'),('log','Event Viewer'),('tasks','Task Manager'),('cmd','Command Prompt'),
-          ('games','Games'),('action','Investigate an alert'),('desk','Open full desktop')]
-    right=[('me','Sarvarbek'),('resume','Résumé'),('history','Experience'),('school','Education'),
-           ('certs','Certifications'),('tools','Tools'),('contact','Contact')]
-    for i,(key,label) in enumerate(left):
-        s=rect(0,0,280,52,'url(#panel)')+path('M1 0V52','#061625',2)+path('M3 0V52','#8cb0d3')
-        if i==6:
-            s+=rect(9,0,270,44,'url(#chrome)','#13283d',4)
-            s+=path('M24 13l8 9-8 9Z','#243443',1,'#254867')+text(47,29,label,18,'#142c43')
-        else:
-            y=7 if not i else 0
-            s+=rect(9,y,270,52-y,'white')+path('M9 0V52M279 0V52','#22374a')
-            if i==0:
-                s+=rect(11,9,266,42,'url(#select)','#74bce8',4)
-            s+=icon(key,19,10 if not i else 6,39)+text(70,36 if not i else 32,label,18)
-        save('ui-program-'+key,280,52,label,'Start menu program',s,defs)
-    for i,(key,label) in enumerate(right):
-        s=rect(0,0,220,52,'url(#panel)')+path('M219 0V52','#061625',2)+path('M217 0V52','#789cbc')
-        if i==0:
-            s+=rect(13,4,46,46,'url(#frame)','#071422',5)+icon(key,17,8,38)
-            s+=text(71,34,label,19,'white','font-weight="bold"')
-        else:
-            if i==1 or i==5:
-                s+=path('M11 2H204','#0b1a29')+path('M11 3H204','#476585')
-            if i==6:
-                s+=rect(11,1,192,42,'url(#base)','#0a1926',4)+rect(12,2,190,40,'url(#glint)','#6288a6',3)
-                s+=path('M172 13v20M183 18l6 5-6 5Z','white',1,'white')
-            y=29 if i==6 else 33
-            s+=text(24,y+1,label,18,'#081423')+text(24,y,label,18,'white')
-        save('ui-place-'+key,220,52,label,'Start menu shortcut',s,defs)
+    css += '@keyframes tick{to{transform:rotate(36deg)}}#sh{transform-origin:60px 60px;animation:tick 5s steps(5) forwards}'
+    s += '<g transform="translate(0 405)">'+rect(0,0,960,45,'url(#task)')
+    s += path('M0 .5H960','#062a4e')+path('M0 1.5H960','#c5edff')
+    s += icon('orb',8,1,43)+icon('web',75,6,34)+icon('explorer',136,5,36)+icon('player',198,6,35)
+    s += rect(247.5,1.5,59,42,'url(#ctl)','#193f5f',3,'fill-opacity=".54"')
+    s += rect(248.5,2.5,57,40,'url(#glint)','#c8edff',2)+icon('cmd',260,6,34)
+    s += path('M771 25l6-6 6 6Z','#254e66',.8,'white')+icon('action',794,12,21)
+    s += path('M822 29v-4m4 4v-7m4 7V19m4 10V16m4 13V13','white',2.6)+icon('speaker',846,12,21)
+    s += text(906,19,'8:28 AM',13,'white','text-anchor="middle"')+text(906,36,'9/17/2026',13,'white','text-anchor="middle"')
+    s += rect(945.5,1,14,44,'url(#gl)','#214259',attrs='fill-opacity=".42"')+'</g>'
+    save('banner-desktop',960,450,'Sarvarbek Fazliddinov',
+         'Georgia Tech cybersecurity graduate student. Incoming MISO cybersecurity intern, summer 2027. Open the interactive portfolio.',
+         s,defs,css)
 
 
 def artwork(site):

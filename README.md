@@ -1,10 +1,4 @@
-<a id="desktop"></a>
-<details>
-<summary>Click Start or choose a desktop icon.<br><a href="https://sfazliddinov385.github.io/#resume"><img src="assets/desktop/ui-resume.svg" width="12%" align="top" alt="Résumé" title="Résumé"></a><a href="#projects"><img src="assets/desktop/ui-folder.svg" width="12%" align="top" alt="Projects" title="Projects"></a><a href="https://github.com/sfazliddinov385"><img src="assets/desktop/ui-git.svg" width="12%" align="top" alt="GitHub" title="GitHub"></a><a href="https://www.linkedin.com/in/sarvarbekfazliddinov/"><img src="assets/desktop/ui-card.svg" width="12%" align="top" alt="LinkedIn" title="LinkedIn"></a><a href="#recycle-bin"><img src="assets/desktop/ui-bin.svg" width="12%" align="top" alt="Recycle Bin" title="Recycle Bin"></a><a href="#identity-attack-detection-and-response"><img src="assets/desktop/ui-clock.svg" width="40%" align="top" alt="Event Viewer" title="Event Viewer"></a><br><a href="https://sfazliddinov385.github.io/#cmd"><img src="assets/desktop/ui-console.svg" width="63%" align="top" alt="Command Prompt" title="Command Prompt"></a><a href="https://sfazliddinov385.github.io/"><img src="assets/desktop/ui-wall.svg" width="37%" align="top" alt="Open the interactive desktop" title="Open the interactive desktop"></a><br><picture><img src="assets/desktop/ui-pin-orb.svg" width="12%" align="top" alt="Start" title="Start"></picture><a href="https://sfazliddinov385.github.io/"><img src="assets/desktop/ui-pin-web.svg" width="9%" align="top" alt="Open full desktop" title="Open full desktop"></a><a href="#projects"><img src="assets/desktop/ui-pin-explorer.svg" width="9%" align="top" alt="Windows Explorer" title="Windows Explorer"></a><a href="https://sfazliddinov385.github.io/#games"><img src="assets/desktop/ui-pin-games.svg" width="9%" align="top" alt="Games" title="Games"></a><a href="https://sfazliddinov385.github.io/#cmd"><img src="assets/desktop/ui-pin-cmd.svg" width="9%" align="top" alt="Command Prompt" title="Command Prompt"></a><a href="#tests-on-main"><img src="assets/desktop/ui-pin-tasks.svg" width="9%" align="top" alt="Task Manager" title="Task Manager"></a><a href="#identity-attack-detection-and-response"><img src="assets/desktop/ui-pin-log.svg" width="9%" align="top" alt="Event Viewer" title="Event Viewer"></a><a href="#contact"><img src="assets/desktop/ui-pin-mail.svg" width="9%" align="top" alt="Contact" title="Contact"></a><a href="#experience"><img src="assets/desktop/ui-pin-tray.svg" width="25%" align="top" alt="Experience" title="Experience"></a></summary>
-<div><a href="#projects"><img src="assets/desktop/ui-program-explorer.svg" width="56%" align="top" alt="Projects" title="Projects"></a><a href="#about-me"><img src="assets/desktop/ui-place-me.svg" width="44%" align="top" alt="Sarvarbek" title="Sarvarbek"></a><br><a href="#identity-attack-detection-and-response"><img src="assets/desktop/ui-program-log.svg" width="56%" align="top" alt="Event Viewer" title="Event Viewer"></a><a href="https://sfazliddinov385.github.io/#resume"><img src="assets/desktop/ui-place-resume.svg" width="44%" align="top" alt="Résumé" title="Résumé"></a><br><a href="#tests-on-main"><img src="assets/desktop/ui-program-tasks.svg" width="56%" align="top" alt="Task Manager" title="Task Manager"></a><a href="#experience"><img src="assets/desktop/ui-place-history.svg" width="44%" align="top" alt="Experience" title="Experience"></a><br><a href="https://sfazliddinov385.github.io/#cmd"><img src="assets/desktop/ui-program-cmd.svg" width="56%" align="top" alt="Command Prompt" title="Command Prompt"></a><a href="#education"><img src="assets/desktop/ui-place-school.svg" width="44%" align="top" alt="Education" title="Education"></a><br><a href="https://sfazliddinov385.github.io/#games"><img src="assets/desktop/ui-program-games.svg" width="56%" align="top" alt="Games" title="Games"></a><a href="#certifications"><img src="assets/desktop/ui-place-certs.svg" width="44%" align="top" alt="Certifications" title="Certifications"></a><br><a href="https://sfazliddinov385.github.io/#investigate"><img src="assets/desktop/ui-program-action.svg" width="56%" align="top" alt="Investigate an alert" title="Investigate an alert"></a><a href="#tools"><img src="assets/desktop/ui-place-tools.svg" width="44%" align="top" alt="Tools" title="Tools"></a><br><a href="https://sfazliddinov385.github.io/"><img src="assets/desktop/ui-program-desk.svg" width="56%" align="top" alt="Open full desktop" title="Open full desktop"></a><a href="#contact"><img src="assets/desktop/ui-place-contact.svg" width="44%" align="top" alt="Contact" title="Contact"></a></div>
-</details>
-
-<a id="about-me"></a>
+[![Sarvarbek Fazliddinov’s Windows 7 desktop with Command Prompt. Open the interactive portfolio.](assets/desktop/banner-desktop.svg)](https://sfazliddinov385.github.io/)
 
 I’m **Sarvarbek Fazliddinov**. I study cybersecurity at Georgia Tech and I’m joining MISO’s Cyber Threat Action Center as a cybersecurity intern in summer 2027.
 
@@ -13,10 +7,11 @@ I write detection rules, test them against attack activity and build tools to he
 [Open my Windows 7 desktop](https://sfazliddinov385.github.io/) · [Investigate a simulated alert](https://sfazliddinov385.github.io/#investigate) · [Read my résumé](https://sfazliddinov385.github.io/#resume)
 
 <a id="projects"></a>
+<picture>
+<img src="assets/desktop/explorer.svg" width="100%" alt="Projects">
+</picture>
 
-[![Projects — back to desktop](assets/desktop/explorer.svg)](#desktop)
-
-[↑ Desktop](#desktop) · Open a folder to see the lab results and source code.
+Open a folder to see the lab results and source code.
 
 <details>
 <summary><picture><img src="assets/desktop/folder-aws.svg" width="36" align="middle" alt=""></picture> AWS credential misuse</summary>
@@ -92,8 +87,6 @@ I replayed Sigma rules against recorded Windows logs to catch broken detections 
 
 Earlier work includes an [AI triage agent for Microsoft Sentinel](https://github.com/sfazliddinov385/ai-sentinel-triage-agent) and [network traffic investigations in Wireshark](https://github.com/sfazliddinov385/threat-investigations).
 
-[↑ Back to desktop](#desktop)
-
 ## Identity attack detection and response
 
 Five failed logons triggered a Splunk alert. The first run stopped at Shuffle. On the live run, an administrator had to approve the request before PowerShell could disable any accounts.
@@ -111,8 +104,6 @@ Only **120 milliseconds** separated the first and last account disable events. [
 </picture>
 
 </details>
-
-[↑ Back to desktop](#desktop)
 
 ## Tests on main
 
@@ -133,19 +124,6 @@ A [daily job](.github/workflows/figures.yml) checks the latest 20 completed runs
 </picture>
 
 </details>
-
-[↑ Back to desktop](#desktop)
-
-## Recycle Bin
-
-Two ideas I threw out after testing them.
-
-| Name | Why I dropped it |
-| --- | --- |
-| [rate_limit_only.spl](https://github.com/sfazliddinov385/aws-credential-misuse-detection-lab) | The rate limit raised 85.2 false alarms a day and caught just 36% of the simulated attacks in my AWS lab. |
-| [trust_the_defaults.txt](https://github.com/sfazliddinov385/defender-detection-engineering-lab) | Defender logged all six stages of my test attack and opened zero incidents. My KQL rules raised three. |
-
-[↑ Back to desktop](#desktop)
 
 ## Experience
 
@@ -178,7 +156,5 @@ I’m pursuing an M.S. in Cybersecurity at Georgia Tech on the Information Secur
 ## Contact
 
 I’m based in Bentonville, Arkansas. You can reach me at [sfazliddinov385@gmail.com](mailto:sfazliddinov385@gmail.com).
-
-[↑ Back to desktop](#desktop)
 
 <a href="https://sfazliddinov385.github.io/"><img src="assets/desktop/task-orb.svg" width="25%" alt="Portfolio"></a><a href="https://sfazliddinov385.github.io/#resume"><img src="assets/desktop/task-resume.svg" width="25%" alt="Résumé"></a><a href="https://www.linkedin.com/in/sarvarbekfazliddinov/"><img src="assets/desktop/task-card.svg" width="25%" alt="LinkedIn"></a><a href="mailto:sfazliddinov385@gmail.com"><img src="assets/desktop/task-mail.svg" width="25%" alt="Email"></a>
