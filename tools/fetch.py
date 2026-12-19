@@ -99,7 +99,7 @@ def fetch_tests():
     for project in json.loads((DATA / "projects.json").read_text()):
         runs = get(
             f"/repos/{OWNER}/{project['repo']}/actions/workflows/{project['workflow']}/runs"
-            "?branch=main&status=completed&per_page=1"
+            "?branch=main&status=completed&per_page=20"
         ).get("workflow_runs", [])
         if runs:
             run = runs[0]
@@ -110,6 +110,7 @@ def fetch_tests():
                 "date": local_date(run["created_at"]),
                 "commit": run["head_sha"][:7],
                 "url": run["html_url"],
+                "history": [item["conclusion"] for item in runs],
             })
         else:
             out.append({"repo": project["repo"], "workflow": project["workflow"], "result": "no runs"})

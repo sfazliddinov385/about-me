@@ -1,6 +1,6 @@
 """Draw the README figures from the files in data/.
 
-Every figure is written twice, for GitHub's light and dark themes. All type is
+The charts below are written twice, for GitHub's light and dark themes. All type is
 converted to outlines (Barlow, SIL Open Font License) so the figures look the
 same on every device and inside GitHub's image sandbox.
 
@@ -449,6 +449,9 @@ def fig_tests(theme):
 
 
 if __name__ == "__main__":
+    from desktop import panels
+
+    panels()
     for theme in THEMES:
         banner(theme)
         fig_aws(theme)
